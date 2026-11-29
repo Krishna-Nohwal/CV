@@ -1,19 +1,10 @@
-name: Build and deploy CV
+name: Deploy CV PDF
 
 on:
   push:
     branches: [main]
     paths:
-      - '**/*.tex'
-      - '**/*.cls'
-      - '**/*.sty'
-      - '**/*.bib'
-      - '**/*.ttf'
-      - '**/*.otf'
-      - '**/*.png'
-      - '**/*.jpg'
-      - '**/*.jpeg'
-      - '**/*.pdf'
+      - 'cv.pdf'
       - '.github/workflows/build-cv.yml'
   workflow_dispatch:
 
@@ -27,7 +18,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build-and-deploy:
+  deploy:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -35,11 +26,6 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-
-      - name: Compile CV
-        uses: xu-cheng/latex-action@v3
-        with:
-          root_file: cv.tex
 
       - name: Prepare Pages site
         run: |
